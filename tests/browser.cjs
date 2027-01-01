@@ -23,6 +23,10 @@ const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript'
  let changed=source.split('\n').map((r,i)=>i?r.replace(/,\d+$/,',15'):r).join('\n');
  await page.locator('#csv').fill(changed);check(await page.locator('#point').textContent()==='—','source edit invalidates forecast');
  await page.locator('#train').click();check(await page.locator('#point').textContent()==='15.0','constant sales learn actual target');check(await page.locator('#mae').textContent()==='0.0','zero holdout error for constant series');
+ let minimal=source.split('\n').slice(0,29).map((r,i)=>i?r.replace(/,\d+$/,',15'):r).join('\n');
+ await page.locator('#csv').fill(minimal);await page.locator('#train').click();
+ await page.locator('#stock').fill('0');check((await page.locator('#stockNote').textContent()).includes('gap: 15 units'),'constant minimum-row training avoids whole-unit rounding exaggeration');
+ await page.locator('#stock').fill('15');check((await page.locator('#stockNote').textContent()).includes('cover'),'15 units cover mathematically exact 15-unit band');
  await page.locator('#csv').fill('date,units\n2026-12-01,4');await page.locator('#train').click();check((await page.locator('#status').textContent()).includes('28'),'invalid small CSV rejected');
  }else{
  await page.locator('#units').fill('100');check(await page.locator('#point').textContent()==='—','scope edit invalidates estimate');await page.locator('#estimate').click();check((await page.locator('#risk').textContent()).includes('Outside'),'novel scope produces out-of-range warning');

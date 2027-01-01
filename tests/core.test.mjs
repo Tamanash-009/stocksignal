@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readDemand,examples,fit,analyze,demoCSV} from '../model.mjs';
+import {readDemand,examples,fit,analyze,demoCSV,wholeUnitUpperBand} from '../model.mjs';
 import {parseCSV,numeric,quantile} from '../csv.mjs';
 const data=readDemand(demoCSV());
 test('demo has consecutive calendar records',()=>{assert.equal(data.length,77);assert.equal(data[0].date,'2026-06-01')});
@@ -15,3 +15,5 @@ test('constant demand learned exactly',()=>{const rows=data.map(r=>({...r,units:
 test('fitting follows training data and ignores holdout target',()=>{const s=examples(data),train=s.slice(0,30);const a=fit(train),b=fit(train.map(r=>({...r,y:r.y+10})));assert.ok(Math.abs((b.predict(s[31].x)-a.predict(s[31].x))-10)<1e-7)});
 test('real evaluation and forecast geometry',()=>{const a=analyze(data);assert.equal(a.training+a.testing,70);assert.equal(a.series.length,a.testing);assert.ok(Number.isFinite(a.mae));assert.ok(a.low<=a.point&&a.point<=a.high);assert.equal(a.nextDate,'2026-08-17')});
 test('numeric validation and empirical quantile',()=>{assert.throws(()=>numeric('','x'));assert.throws(()=>numeric('infinity','x'));assert.equal(quantile([1,2,3,4,5],.9),5)});
+
+test('stock band rounds up without floating-point overshoot at whole units',()=>{const a=analyze(data.slice(0,28).map(r=>({...r,units:15})));assert.equal(wholeUnitUpperBand(a.high),15);assert.equal(wholeUnitUpperBand(15+3e-15),15);assert.equal(wholeUnitUpperBand(15.04),16);assert.equal(wholeUnitUpperBand(0),0)});

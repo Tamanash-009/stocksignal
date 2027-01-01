@@ -33,6 +33,10 @@ export function analyze(rows){
  const final=fit(samples),last=rows.at(-1),nextT=last.time+day,point=final.predict(feature(rows.map(r=>r.units),nextT)),radius=quantile(errors,.9);
  return {training:train.length,testing:hold.length,mae:mae(actual,pred),baselineMAE:mae(actual,baseline),radius,point,low:Math.max(0,point-radius),high:point+radius,nextDate:new Date(nextT).toISOString().slice(0,10),series:hold.map((s,i)=>({date:s.date,actual:s.y,pred:pred[i],base:baseline[i]})),weights:final.weights};
 }
+export function wholeUnitUpperBand(value){
+ const nearest=Math.round(value),tolerance=Number.EPSILON*Math.max(1,Math.abs(value))*8;
+ return Math.abs(value-nearest)<=tolerance?nearest:Math.ceil(value);
+}
 export function demoCSV(){
  let rows=['date,units'];for(let i=0;i<77;i++){const d=new Date(Date.UTC(2026,5,1+i)),dow=d.getUTCDay();let demand=Math.max(0,Math.round(22+0.12*i+[10,-4,-3,0,1,4,13][dow]+Math.sin(i*1.73)*3));rows.push(d.toISOString().slice(0,10)+','+demand)}return rows.join('\n')
 }

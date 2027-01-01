@@ -13,6 +13,8 @@
     "source edit invalidates forecast",
     "constant sales learn actual target",
     "zero holdout error for constant series",
+    "constant minimum-row training avoids whole-unit rounding exaggeration",
+    "15 units cover mathematically exact 15-unit band",
     "invalid small CSV rejected",
     "actual file import trains model",
     "superseded file read cannot overwrite newer source and forecast",
