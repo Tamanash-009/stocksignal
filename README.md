@@ -4,6 +4,10 @@
 
 StockSignal is an installable web workbench for independent shop owners, inventory assistants, and ML learners. A shop can paste or import daily units sold for a single product, evaluate a trained ridge-regression estimator against a simple seven-day moving-average baseline, and compare tomorrow's available stock with an empirical forecast band. It is a small interpretable model lab, not an inventory-management system or stock-order recommendation.
 
+## Live demo
+
+[Open StockSignal](https://stocksignal-henna.vercel.app/) · Installable PWA (where supported) · No sign-in.
+
 ## Why it matters
 
 A dashboard of yesterday's sales does not answer what tomorrow's shelf might need. StockSignal shows the quality of the prediction against chronological historical holdout, including when simple averages beat the learned model. It keeps sensitive business sales figures inside the browser and uses no paid inference API.
