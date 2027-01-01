@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "tests": [
+    "demo fit auto-renders learned output",
+    "synthetic provenance visible",
+    "holdout and baseline metrics rendered",
+    "real calculated evaluation chart rendered",
+    "initial onboarding visible",
+    "dismiss onboarding",
+    "install guide opens",
+    "stock comparison responds to low stock",
+    "stock comparison responds to high stock",
+    "source edit invalidates forecast",
+    "constant sales learn actual target",
+    "zero holdout error for constant series",
+    "invalid small CSV rejected",
+    "actual file import trains model",
+    "superseded file read cannot overwrite newer source and forecast",
+    "oversized CSV blocked with visible error and prior text preserved",
+    "offline reload runs cached model",
+    "dismiss preference survives reload",
+    "390px viewport has no body overflow",
+    "no page errors",
+    "no off-origin requests"
+  ],
+  "errors": [],
+  "offOriginRequests": []
+}
